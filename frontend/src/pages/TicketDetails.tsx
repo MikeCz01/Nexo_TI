@@ -1,12 +1,16 @@
+
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import {
+  assignTicket,
+  getTechnicians,
   getTicketById,
   getTicketHistory,
   updateTicketStatus,
   type Ticket,
   type TicketEvent,
+  type UserProfile,
 } from '../services/api'
 import './TicketDetails.css'
 
@@ -62,6 +66,16 @@ export default function TicketDetails() {
   const [statusSuccess, setStatusSuccess] = useState('')
   const [statusError, setStatusError] = useState('')
 
+  const [technicians, setTechnicians] = useState<UserProfile[]>([])
+  const [selectedTechnician, setSelectedTechnician] = useState('')
+  const [loadingTechnicians, setLoadingTechnicians] = useState(false)
+  const [updatingAssignment, setUpdatingAssignment] = useState(false)
+  const [assignmentSuccess, setAssignmentSuccess] = useState('')
+  const [assignmentError, setAssignmentError] = useState('')
+
+  const canManageAssignment =
+    user !== null && (user.role_id === 1 || user.role_id === 2)
+
   useEffect(() => {
     async function loadTicketDetails() {
       if (!token || !ticketId) return
@@ -83,6 +97,11 @@ export default function TicketDetails() {
 
         setTicket(ticketData)
         setSelectedStatus(ticketData.status)
+        setSelectedTechnician(
+          ticketData.assigned_to !== null
+            ? String(ticketData.assigned_to)
+            : '',
+        )
         setHistory(historyData)
       } catch (err) {
         setError(
@@ -97,6 +116,28 @@ export default function TicketDetails() {
 
     void loadTicketDetails()
   }, [token, ticketId])
+
+  useEffect(() => {
+    async function loadTechnicians() {
+      if (!token || !canManageAssignment) return
+
+      try {
+        setLoadingTechnicians(true)
+        const data = await getTechnicians(token)
+        setTechnicians(data)
+      } catch (err) {
+        setAssignmentError(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo cargar la lista de técnicos',
+        )
+      } finally {
+        setLoadingTechnicians(false)
+      }
+    }
+
+    void loadTechnicians()
+  }, [token, canManageAssignment])
 
   async function handleStatusUpdate() {
     if (!token || !ticket || selectedStatus === ticket.status) return
@@ -132,6 +173,54 @@ export default function TicketDetails() {
       )
     } finally {
       setUpdatingStatus(false)
+    }
+  }
+
+  async function handleAssignment() {
+    if (!token || !ticket || !selectedTechnician) return
+
+    const technicianId = Number(selectedTechnician)
+
+    if (technicianId === ticket.assigned_to) return
+
+    try {
+      setUpdatingAssignment(true)
+      setAssignmentError('')
+      setAssignmentSuccess('')
+
+      const updatedTicket = await assignTicket(
+        token,
+        ticket.id,
+        technicianId,
+      )
+
+      setTicket(updatedTicket)
+      setSelectedTechnician(
+        updatedTicket.assigned_to !== null
+          ? String(updatedTicket.assigned_to)
+          : '',
+      )
+
+      setAssignmentSuccess(
+        'El técnico fue asignado correctamente al ticket.',
+      )
+
+      try {
+        const updatedHistory = await getTicketHistory(token, ticket.id)
+        setHistory(updatedHistory)
+      } catch {
+        setAssignmentError(
+          'La asignación se guardó, pero no se pudo recargar el historial. Recarga la página.',
+        )
+      }
+    } catch (err) {
+      setAssignmentError(
+        err instanceof Error
+          ? err.message
+          : 'No se pudo asignar el técnico',
+      )
+    } finally {
+      setUpdatingAssignment(false)
     }
   }
 
@@ -183,6 +272,72 @@ export default function TicketDetails() {
           {statusLabels[ticket.status]}
         </span>
       </div>
+
+      {canManageAssignment && (
+        <section className="ticket-status-card">
+          <h3>Asignar técnico responsable</h3>
+          <p className="ticket-status-description">
+            Selecciona al técnico que se encargará de atender esta solicitud.
+          </p>
+
+          <div className="ticket-status-form">
+            <div className="ticket-status-field">
+              <label htmlFor="ticket-technician">
+                Técnico responsable
+              </label>
+
+              <select
+                id="ticket-technician"
+                value={selectedTechnician}
+                onChange={(event) =>
+                  setSelectedTechnician(event.target.value)
+                }
+                disabled={loadingTechnicians || updatingAssignment}
+              >
+                <option value="">
+                  {loadingTechnicians
+                    ? 'Cargando técnicos...'
+                    : 'Selecciona un técnico'}
+                </option>
+
+                {technicians.map((technician) => (
+                  <option
+                    key={technician.id}
+                    value={technician.id}
+                  >
+                    {technician.full_name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              className="ticket-status-submit"
+              onClick={() => void handleAssignment()}
+              disabled={
+                loadingTechnicians ||
+                updatingAssignment ||
+                !selectedTechnician ||
+                Number(selectedTechnician) === ticket.assigned_to
+              }
+            >
+              {updatingAssignment ? 'Asignando...' : 'Asignar técnico'}
+            </button>
+          </div>
+
+          {assignmentSuccess && (
+            <div className="ticket-status-success">
+              {assignmentSuccess}
+            </div>
+          )}
+
+          {assignmentError && (
+            <div className="ticket-status-error">
+              {assignmentError}
+            </div>
+          )}
+        </section>
+      )}
 
       {canUpdateStatus && (
         <section className="ticket-status-card">
@@ -260,13 +415,11 @@ export default function TicketDetails() {
             </div>
 
             <div>
-              <span>Técnico asignado</span>
-              <strong>
-                {ticket.assigned_to
-                  ? `Usuario #${ticket.assigned_to}`
-                  : 'Sin asignar'}
-              </strong>
-            </div>
+  		<span>Técnico asignado</span>
+  		<strong>
+   		 {ticket.technician_name || 'Sin asignar'}
+  		</strong>
+		</div>
 
             <div>
               <span>Fecha de creación</span>

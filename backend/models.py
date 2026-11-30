@@ -188,6 +188,13 @@ class Ticket(Base):
         back_populates="ticket",
     )
 
+    @property
+    def technician_name(self) -> str | None:
+        if self.technician is None:
+            return None
+
+        return self.technician.full_name
+
 
 class TicketEvent(Base):
     __tablename__ = "ticket_events"

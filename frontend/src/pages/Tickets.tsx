@@ -1,5 +1,4 @@
 
-
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -335,6 +334,7 @@ export default function Tickets() {
                     <th>Cliente</th>
                     <th>Estado</th>
                     <th>Prioridad</th>
+                    <th>Técnico asignado</th>
                     <th>Fecha de creación</th>
                     <th>Acción</th>
                   </tr>
@@ -366,6 +366,10 @@ export default function Tickets() {
                         >
                           {priorityLabels[ticket.priority]}
                         </span>
+                      </td>
+
+                      <td>
+                        {ticket.technician_name || 'Sin asignar'}
                       </td>
 
                       <td>{formatDate(ticket.created_at)}</td>

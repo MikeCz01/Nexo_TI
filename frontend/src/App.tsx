@@ -1,5 +1,4 @@
 
-
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import DashboardLayout from './components/DashboardLayout'
@@ -7,15 +6,14 @@ import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import TicketDetails from './pages/TicketDetails'
 import Tickets from './pages/Tickets'
+import Clients from './pages/Clients'
+import Users from './pages/Users'
+import Reports from './pages/Reports'
 
 function PlaceholderPage() {
   const location = useLocation()
 
   const moduleNames: Record<string, string> = {
-    '/tickets': 'Gestión de tickets',
-    '/users': 'Administración de usuarios',
-    '/clients': 'Gestión de clientes',
-    '/reports': 'Reportes',
     '/history': 'Historial de actividades',
   }
 
@@ -37,9 +35,9 @@ export default function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/tickets" element={<Tickets />} />
           <Route path="/tickets/:ticketId" element={<TicketDetails />} />
-          <Route path="/users" element={<PlaceholderPage />} />
-          <Route path="/clients" element={<PlaceholderPage />} />
-          <Route path="/reports" element={<PlaceholderPage />} />
+          <Route path="/users" element={<Users />} />
+          <Route path="/clients" element={<Clients />} />
+          <Route path="/reports" element={<Reports />} />
           <Route path="/history" element={<PlaceholderPage />} />
         </Route>
       </Route>
