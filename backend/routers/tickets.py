@@ -113,50 +113,6 @@ def list_tickets(
     return db.scalars(query).all()
 
 
-@router.get("/{ticket_id}", response_model=TicketResponse)
-def get_ticket(
-    ticket_id: int,
-    db: Annotated[Session, Depends(get_db)],
-    current_user: Annotated[User, Depends(get_current_user)],
-):
-    if current_user.role is None:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="El usuario no tiene un rol asignado",
-        )
-
-    ticket = db.get(Ticket, ticket_id)
-
-    if ticket is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Ticket no encontrado",
-        )
-
-    role_name = current_user.role.name
-
-    if role_name == "client":
-        if ticket.client_id != current_user.client_id:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Ticket no encontrado",
-            )
-
-    elif role_name == "technician":
-        if ticket.assigned_to != current_user.id:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Ticket no encontrado",
-            )
-
-    elif role_name not in ("admin", "supervisor"):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="No tienes permisos para consultar tickets",
-        )
-
-    return ticket
-
 @router.get("/stats/summary")
 def get_ticket_statistics(
     db: Annotated[Session, Depends(get_db)],
@@ -219,6 +175,52 @@ def get_ticket_statistics(
             "high": result.high_priority,
         },
     }
+
+
+@router.get("/{ticket_id}", response_model=TicketResponse)
+def get_ticket(
+    ticket_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    if current_user.role is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="El usuario no tiene un rol asignado",
+        )
+
+    ticket = db.get(Ticket, ticket_id)
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Ticket no encontrado",
+        )
+
+    role_name = current_user.role.name
+
+    if role_name == "client":
+        if ticket.client_id != current_user.client_id:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Ticket no encontrado",
+            )
+
+    elif role_name == "technician":
+        if ticket.assigned_to != current_user.id:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Ticket no encontrado",
+            )
+
+    elif role_name not in ("admin", "supervisor"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="No tienes permisos para consultar tickets",
+        )
+
+    return ticket
+
 
 
 class TicketAssignment(BaseModel):
