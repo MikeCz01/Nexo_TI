@@ -1,5 +1,5 @@
 
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import DashboardLayout from './components/DashboardLayout'
 import Login from './pages/Login'
@@ -9,21 +9,7 @@ import Tickets from './pages/Tickets'
 import Clients from './pages/Clients'
 import Users from './pages/Users'
 import Reports from './pages/Reports'
-
-function PlaceholderPage() {
-  const location = useLocation()
-
-  const moduleNames: Record<string, string> = {
-    '/history': 'Historial de actividades',
-  }
-
-  return (
-    <div>
-      <h2>{moduleNames[location.pathname]}</h2>
-      <p>Este módulo se encuentra en desarrollo.</p>
-    </div>
-  )
-}
+import History from './pages/History'
 
 export default function App() {
   return (
@@ -38,7 +24,7 @@ export default function App() {
           <Route path="/users" element={<Users />} />
           <Route path="/clients" element={<Clients />} />
           <Route path="/reports" element={<Reports />} />
-          <Route path="/history" element={<PlaceholderPage />} />
+          <Route path="/history" element={<History />} />
         </Route>
       </Route>
 

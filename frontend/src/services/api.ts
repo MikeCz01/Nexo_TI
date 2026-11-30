@@ -52,7 +52,26 @@ export interface TicketEvent {
   new_value: string | null
   created_at: string
 }
+// Tipos para el historial global de actividades
+export interface HistoryEvent {
+  id: number
+  ticket_id: number
+  ticket_title: string
+  client_name: string
+  actor_id: number
+  actor_name: string
+  event_type: 'created' | 'assigned' | 'status_changed'
+  old_value: string | null
+  new_value: string | null
+  created_at: string
+}
 
+export interface HistoryFilters {
+  start_date?: string
+  end_date?: string
+  event_type?: string
+  limit?: number
+}
 // Tipos para las operaciones de tickets
 export type TicketCreate = {
   title: string
@@ -549,4 +568,43 @@ export async function getReportsSummary(
   return response.json()
 }
 
+// Obtener el historial global de actividades
+export async function getHistory(
+  token: string,
+  filters: HistoryFilters = {},
+): Promise<HistoryEvent[]> {
+  const params = new URLSearchParams()
 
+  if (filters.start_date) {
+    params.append('start_date', filters.start_date)
+  }
+
+  if (filters.end_date) {
+    params.append('end_date', filters.end_date)
+  }
+
+  if (filters.event_type) {
+    params.append('event_type', filters.event_type)
+  }
+
+  if (filters.limit !== undefined) {
+    params.append('limit', String(filters.limit))
+  }
+
+  const queryString = params.toString()
+  const url = `${API_URL}/history/${queryString ? `?${queryString}` : ''}`
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  if (!response.ok) {
+    const error = await response.json()
+    throw new Error(error.detail || 'No se pudo obtener el historial')
+  }
+
+  return response.json()
+}
