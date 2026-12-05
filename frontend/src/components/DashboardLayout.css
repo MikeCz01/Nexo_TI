@@ -3,9 +3,10 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
-  background: #f4f6fa;
-  color: #172033;
+  background: var(--bg);
+  color: var(--text);
   font-family: Inter, Arial, sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .dashboard-main {
@@ -24,12 +25,12 @@
   justify-content: space-between;
   gap: 20px;
   padding: 18px 36px;
-  background: #ffffff;
-  border-bottom: 1px solid #e8edf3;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
 .dashboard-header-label {
-  color: #8995a7;
+  color: var(--text-muted);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.3px;
@@ -37,9 +38,39 @@
 
 .dashboard-header h1 {
   margin: 7px 0 0;
-  color: #172033;
+  color: var(--text);
   font-size: 23px;
   letter-spacing: -0.5px;
+}
+
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-secondary);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.theme-toggle span:first-child {
+  color: var(--primary);
+  font-size: 17px;
 }
 
 .dashboard-header-user {
@@ -56,12 +87,12 @@
 }
 
 .dashboard-header-user-info strong {
-  color: #26344a;
+  color: var(--text);
   font-size: 12px;
 }
 
 .dashboard-header-user-info span {
-  color: #8995a7;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -71,8 +102,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e6efff;
-  color: #2878e5;
+  background: var(--primary-soft);
+  color: var(--primary);
   font-size: 16px;
   font-weight: 800;
 }
@@ -87,6 +118,10 @@
     padding: 18px 22px;
   }
 
+  .dashboard-header-actions {
+    gap: 12px;
+  }
+
   .dashboard-content {
     padding: 24px 22px;
   }
@@ -97,6 +132,12 @@
     align-items: flex-start;
     flex-direction: column;
     padding: 20px;
+  }
+
+  .dashboard-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
   }
 
   .dashboard-header-user {

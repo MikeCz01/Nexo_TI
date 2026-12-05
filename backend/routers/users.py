@@ -10,6 +10,7 @@ from schemas import (
     UserAdminCreate,
     UserAdminUpdate,
     UserCreate,
+    UserPasswordReset,
     UserResponse,
 )
 from security import hash_password
@@ -371,7 +372,41 @@ def update_user_status(
         )
 
     return user
+@router.patch("/{user_id}/password")
+def reset_user_password(
+    user_id: int,
+    data: UserPasswordReset,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(
+        require_roles("admin", "supervisor")
+    ),
+):
+    user = db.get(User, user_id)
 
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Usuario no encontrado",
+        )
+
+    if current_user.role.name == "supervisor":
+        validate_supervisor_permissions(current_user, user)
+
+    user.password_hash = hash_password(data.new_password)
+
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="No se pudo restablecer la contraseña",
+        )
+
+    return {
+        "message": "Contraseña restablecida correctamente",
+        "user_id": user.id,
+    }
 
 @router.post(
     "/register",

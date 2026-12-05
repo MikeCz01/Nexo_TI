@@ -257,11 +257,6 @@ def assign_ticket(
             detail="El usuario asignado debe ser un técnico activo",
         )
 
-    if technician.client_id != ticket.client_id:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="El técnico debe pertenecer al mismo cliente que el ticket",
-        )
 
     previous_assignee = ticket.assigned_to
 

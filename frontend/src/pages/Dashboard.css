@@ -3,10 +3,12 @@
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  color: #1e293b;
+  color: var(--text);
 }
 
-.dashboard-header {
+/* Encabezado */
+
+.dashboard .dashboard-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -14,24 +16,24 @@
   margin-bottom: 32px;
 }
 
-.dashboard-header h2 {
+.dashboard .dashboard-header h2 {
   margin-bottom: 8px;
   font-size: 1.8rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
 }
 
-.dashboard-header p {
+.dashboard .dashboard-header p {
   margin: 0;
-  color: #64748b;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .refresh-button {
   flex-shrink: 0;
   padding: 11px 18px;
-  color: #ffffff;
-  background: #2563eb;
+  color: var(--primary-text);
+  background: var(--primary);
   border: none;
   border-radius: 9px;
   font-size: 0.9rem;
@@ -41,13 +43,15 @@
 }
 
 .refresh-button:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: var(--primary-hover);
 }
 
 .refresh-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Encabezados de sección */
 
 .section-heading {
   display: flex;
@@ -61,13 +65,15 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text);
 }
 
 .section-heading > span {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 0.82rem;
 }
+
+/* Estadísticas */
 
 .dashboard-stats {
   display: grid;
@@ -79,17 +85,17 @@
 .stat-card {
   min-width: 0;
   padding: 20px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #2563eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
   border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 24px #00000020;
 }
 
 .stat-card-top {
@@ -102,14 +108,14 @@
 
 .stat-card h4 {
   margin: 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.82rem;
   font-weight: 600;
 }
 
 .stat-card strong {
   display: block;
-  color: #0f172a;
+  color: var(--text);
   font-size: 2rem;
   font-weight: 750;
 }
@@ -125,50 +131,45 @@
   font-weight: 800;
 }
 
-.stat-blue {
-  border-left-color: #2563eb;
+.stat-blue,
+.stat-purple {
+  border-left-color: var(--primary);
 }
 
-.stat-blue .stat-symbol {
-  color: #2563eb;
-  background: #dbeafe;
+.stat-blue .stat-symbol,
+.stat-purple .stat-symbol {
+  color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .stat-orange {
-  border-left-color: #f59e0b;
+  border-left-color: var(--warning);
 }
 
 .stat-orange .stat-symbol {
-  color: #d97706;
-  background: #fef3c7;
-}
-
-.stat-purple {
-  border-left-color: #8b5cf6;
-}
-
-.stat-purple .stat-symbol {
-  color: #7c3aed;
-  background: #ede9fe;
+  color: var(--warning);
+  background: var(--surface-secondary);
 }
 
 .stat-green {
-  border-left-color: #10b981;
+  border-left-color: var(--success);
 }
 
 .stat-green .stat-symbol {
-  color: #059669;
-  background: #d1fae5;
+  color: var(--success);
+  background: var(--surface-secondary);
 }
 
 .stat-red {
-  border-left-color: #ef4444;
+  border-left-color: var(--danger);
 }
 
 .stat-red .stat-symbol {
-  color: #dc2626;
-  background: #fee2e2;
+  color: var(--danger);
+  background: var(--surface-secondary);
 }
+
+/* Paneles */
 
 .dashboard-panels {
   display: grid;
@@ -179,11 +180,13 @@
 .dashboard-panel {
   min-width: 0;
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow);
 }
+
+/* Gráfica de estados */
 
 .status-chart {
   display: flex;
@@ -206,19 +209,19 @@
 }
 
 .status-info span {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.82rem;
 }
 
 .status-info strong {
-  color: #0f172a;
+  color: var(--text);
   font-size: 1rem;
 }
 
 .status-track {
   height: 10px;
   overflow: hidden;
-  background: #f1f5f9;
+  background: var(--surface-secondary);
   border-radius: 20px;
 }
 
@@ -230,26 +233,28 @@
 }
 
 .fill-orange {
-  background: #f59e0b;
+  background: #D99A32;
 }
 
 .fill-purple {
-  background: #8b5cf6;
+  background: var(--primary);
 }
 
 .fill-green {
-  background: #10b981;
+  background: var(--success);
 }
 
 .fill-blue {
-  background: #3b82f6;
+  background: #A78BFA;
 }
 
 .status-percentage {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.8rem;
   text-align: right;
 }
+
+/* Prioridades */
 
 .priority-list {
   display: flex;
@@ -263,7 +268,7 @@
   align-items: center;
   gap: 12px;
   padding: 18px 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border);
 }
 
 .priority-item:last-child {
@@ -272,12 +277,12 @@
 
 .priority-item > span:nth-child(2) {
   flex: 1;
-  color: #475569;
+  color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
 .priority-item strong {
-  color: #0f172a;
+  color: var(--text);
   font-size: 1.1rem;
 }
 
@@ -288,24 +293,150 @@
 }
 
 .priority-low {
-  background: #10b981;
+  background: var(--success);
 }
 
 .priority-medium {
-  background: #f59e0b;
+  background: var(--warning);
 }
 
 .priority-high {
-  background: #ef4444;
+  background: var(--danger);
 }
+
+/* Alertas */
 
 .dashboard [role='alert'] {
   padding: 14px 18px;
-  color: #b91c1c;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  color: var(--danger);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
   border-radius: 10px;
 }
+
+/* Tickets recientes */
+
+.recent-tickets {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.recent-tickets .section-heading {
+  margin-bottom: 22px;
+}
+
+.tickets-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tickets-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tickets-table th {
+  padding: 14px 12px;
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tickets-table td {
+  padding: 16px 12px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.tickets-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tickets-table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.ticket-title {
+  color: var(--text) !important;
+  font-weight: 600;
+  white-space: normal !important;
+  min-width: 180px;
+}
+
+/* Etiquetas de estado y prioridad */
+
+.ticket-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ticket-badge.status-open {
+  color: var(--warning);
+  background: var(--surface-secondary);
+}
+
+.ticket-badge.status-in_progress {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.ticket-badge.status-resolved {
+  color: var(--success);
+  background: var(--surface-secondary);
+}
+
+.ticket-badge.status-closed {
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+}
+
+.ticket-badge.priority-low {
+  color: var(--success);
+  background: var(--surface-secondary);
+}
+
+.ticket-badge.priority-medium {
+  color: var(--warning);
+  background: var(--surface-secondary);
+}
+
+.ticket-badge.priority-high {
+  color: var(--danger);
+  background: var(--surface-secondary);
+}
+
+.empty-tickets {
+  padding: 24px;
+  color: var(--text-muted);
+  text-align: center;
+  background: var(--surface-secondary);
+  border-radius: 10px;
+}
+
+.clickable-ticket-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clickable-ticket-row:hover {
+  background-color: var(--surface-hover);
+}
+
+/* Diseño adaptable */
 
 @media (max-width: 1100px) {
   .dashboard-stats {
@@ -320,11 +451,11 @@
 }
 
 @media (max-width: 600px) {
-  .dashboard-header {
+  .dashboard .dashboard-header {
     flex-direction: column;
   }
 
-  .dashboard-header h2 {
+  .dashboard .dashboard-header h2 {
     font-size: 1.4rem;
   }
 
@@ -354,121 +485,7 @@
     align-items: flex-start;
     flex-direction: column;
   }
-}
 
-
-/* Tickets recientes */
-
-.recent-tickets {
-  margin-top: 24px;
-  padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-}
-
-.recent-tickets .section-heading {
-  margin-bottom: 22px;
-}
-
-.tickets-table-container {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.tickets-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.tickets-table th {
-  padding: 14px 12px;
-  color: #64748b;
-  background: #f8fafc;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.tickets-table td {
-  padding: 16px 12px;
-  color: #475569;
-  border-bottom: 1px solid #f1f5f9;
-  font-size: 0.86rem;
-  white-space: nowrap;
-}
-
-.tickets-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.tickets-table tbody tr:hover {
-  background: #f8fafc;
-}
-
-.ticket-title {
-  color: #0f172a !important;
-  font-weight: 600;
-  white-space: normal !important;
-  min-width: 180px;
-}
-
-.ticket-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.ticket-badge.status-open {
-  color: #b45309;
-  background: #fef3c7;
-}
-
-.ticket-badge.status-in_progress {
-  color: #6d28d9;
-  background: #ede9fe;
-}
-
-.ticket-badge.status-resolved {
-  color: #047857;
-  background: #d1fae5;
-}
-
-.ticket-badge.status-closed {
-  color: #1d4ed8;
-  background: #dbeafe;
-}
-
-.ticket-badge.priority-low {
-  color: #047857;
-  background: #d1fae5;
-}
-
-.ticket-badge.priority-medium {
-  color: #b45309;
-  background: #fef3c7;
-}
-
-.ticket-badge.priority-high {
-  color: #b91c1c;
-  background: #fee2e2;
-}
-
-.empty-tickets {
-  padding: 24px;
-  color: #64748b;
-  text-align: center;
-  background: #f8fafc;
-  border-radius: 10px;
-}
-
-@media (max-width: 600px) {
   .recent-tickets {
     padding: 16px;
   }
@@ -477,12 +494,4 @@
   .tickets-table td {
     padding: 12px 10px;
   }
-}
-.clickable-ticket-row {
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.clickable-ticket-row:hover {
-  background-color: #eff6ff;
 }

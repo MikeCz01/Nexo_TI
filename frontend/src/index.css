@@ -1,15 +1,61 @@
 
+
 :root {
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
-  color: #172033;
-  background: #f4f6fa;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
   font-optical-sizing: auto;
   font-weight: 400;
+
+  color-scheme: dark;
+
+  --bg: #0F0D15;
+  --surface: #15121D;
+  --surface-secondary: #211B2D;
+  --surface-hover: #2C243A;
+  --border: #393044;
+
+  --text: #F5F0FF;
+  --text-secondary: #B7AFC4;
+  --text-muted: #82788F;
+
+  --primary: #8B5CF6;
+  --primary-hover: #7C3AED;
+  --primary-soft: #35244F;
+  --primary-text: #FFFFFF;
+
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #F87171;
+
+  --shadow: 0 8px 24px #00000030;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #F5F3F8;
+  --surface: #FFFFFF;
+  --surface-secondary: #EDE8F4;
+  --surface-hover: #E4DCEC;
+  --border: #DDD5E8;
+
+  --text: #211B2D;
+  --text-secondary: #62596F;
+  --text-muted: #82788F;
+
+  --primary: #7541C8;
+  --primary-hover: #6233AD;
+  --primary-soft: #E9DDFB;
+  --primary-text: #FFFFFF;
+
+  --success: #16834B;
+  --warning: #A16207;
+  --danger: #DC2626;
+
+  --shadow: 0 8px 24px #211B2D12;
 }
 
 * {
@@ -21,6 +67,7 @@ html {
   min-width: 320px;
   min-height: 100%;
   margin: 0;
+  background: var(--bg);
 }
 
 body {
@@ -29,7 +76,9 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  background: #f4f6fa;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 #root {
@@ -71,6 +120,6 @@ img {
 }
 
 ::selection {
-  background: #2878e5;
-  color: #ffffff;
+  background: var(--primary);
+  color: #FFFFFF;
 }
