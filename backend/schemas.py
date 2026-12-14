@@ -10,10 +10,6 @@ from pydantic import (
 )
 
 
-# ==========================================
-# ESQUEMAS DE USUARIOS
-# ==========================================
-
 class UserCreate(BaseModel):
     full_name: str = Field(min_length=2, max_length=150)
     email: str = Field(min_length=5, max_length=255)
